@@ -1,0 +1,428 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f7ff;
+    color: #222;
+}
+
+/* Navigation */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: white;
+}
+
+.navbar h2 {
+    color: #263b80;
+    font-size: 26px;
+}
+
+.navbar h2 span {
+    color: #5c7cfa;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    margin: 0 12px;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    color: #536dfe;
+}
+
+.login {
+    text-decoration: none;
+    color: #263b80;
+    margin-right: 15px;
+}
+
+.register {
+    text-decoration: none;
+    color: white;
+    background: #536dfe;
+    padding: 11px 20px;
+    border-radius: 7px;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 110px 20px;
+    background: linear-gradient(120deg, #263b80, #657cf6);
+    color: white;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #ffda79;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.search-box {
+    background: white;
+    padding: 12px;
+    border-radius: 10px;
+    display: flex;
+    gap: 10px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+}
+
+.search-box button {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 6px;
+    background: #536dfe;
+    color: white;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background: #263b80;
+}
+
+.hero .popular {
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+/* Categories */
+.categories {
+    padding: 65px 7%;
+    text-align: center;
+}
+
+.categories h2 {
+    font-size: 30px;
+    margin-bottom: 35px;
+}
+
+.category-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.category-card {
+    background: white;
+    padding: 35px 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000010;
+    transition: 0.3s;
+}
+
+.category-card:hover {
+    transform: translateY(-7px);
+}
+
+.category-card h3 {
+    margin-bottom: 15px;
+    color: #263b80;
+}
+
+.category-card p {
+    color: #666;
+}
+
+/* About */
+.about {
+    text-align: center;
+    padding: 60px 10%;
+    background: white;
+}
+
+.about h2 {
+    margin-bottom: 20px;
+    color: #263b80;
+}
+
+.about p {
+    line-height: 1.8;
+    color: #555;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 35px;
+    background: #172554;
+    color: white;
+}
+
+footer p {
+    margin-top: 12px;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .nav-links {
+        width: 100%;
+    }
+
+    .nav-links a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .category-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 450px) {
+    .category-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Registration and Login */
+
+.form-container {
+    width: 400px;
+    max-width: 90%;
+    margin: 70px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px #00000015;
+    text-align: center;
+}
+
+.form-container h1 {
+    color: #263b80;
+    margin-bottom: 12px;
+}
+
+.form-container p {
+    margin: 15px 0;
+}
+
+.form-container input,
+.form-container select {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.form-container button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    background: #536dfe;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.form-container a {
+    color: #536dfe;
+    text-decoration: none;
+}
+
+.message {
+    color: #263b80;
+    font-weight: bold;
+}
+
+/* Dashboard */
+
+.dashboard {
+    max-width: 800px;
+    margin: 70px auto;
+    padding: 30px;
+    text-align: center;
+}
+
+.dashboard h1 {
+    color: #263b80;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 30px;
+    margin: 30px 0;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px #00000015;
+    text-align: left;
+}
+
+.dashboard-card p {
+    margin: 15px 0;
+}
+
+.dashboard a {
+    display: inline-block;
+    margin: 10px;
+    padding: 12px 20px;
+    background: #536dfe;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.dashboard .logout {
+    background: #e74c3c;
+}
+
+/* Job Listings */
+
+.jobs-page {
+    padding: 60px 7%;
+    text-align: center;
+}
+
+.jobs-page h1 {
+    color: #263b80;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.job-search {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 35px auto;
+    max-width: 850px;
+}
+
+.job-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+}
+
+.job-search button {
+    padding: 14px 25px;
+    background: #536dfe;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.job-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin: 40px 0;
+}
+
+.job-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: left;
+    box-shadow: 0 4px 15px #00000012;
+}
+
+.job-card h2 {
+    color: #263b80;
+    margin-bottom: 12px;
+}
+
+.job-card h3 {
+    margin-bottom: 15px;
+}
+
+.job-card p {
+    margin: 12px 0;
+    color: #555;
+}
+
+.job-card a {
+    display: inline-block;
+    margin-top: 15px;
+    background: #536dfe;
+    color: white;
+    padding: 11px 18px;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.job-details {
+    max-width: 750px;
+    margin: 60px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000012;
+}
+
+.job-details h1 {
+    color: #263b80;
+    margin-bottom: 15px;
+}
+
+.job-details h2,
+.job-details h3 {
+    margin: 20px 0;
+}
+
+.job-details p {
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.job-details a {
+    display: inline-block;
+    background: #536dfe;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+@media (max-width: 768px) {
+    .job-container {
+        grid-template-columns: 1fr;
+    }
+
+    .job-search {
+        flex-direction: column;
+    }
+}

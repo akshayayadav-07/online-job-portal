@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerConnect | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+            background: #f4f7fc;
+            font-family: Arial, sans-serif;
+        }
+        .sidebar {
+            width: 230px;
+            background: #102542;
+            color: white;
+            padding: 30px 20px;
+        }
+        .sidebar h2 { color: #fff; margin-bottom: 40px; }
+        .sidebar a {
+            display: block;
+            color: #dce6f2;
+            text-decoration: none;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+        .sidebar a:hover { background: #24466d; }
+        .main-content { flex: 1; padding: 35px; }
+        .welcome {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 15px #0000000d;
+        }
+        .welcome h1 { color: #102542; margin-bottom: 10px; }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px #0000000d;
+        }
+        .card h3 { color: #102542; }
+        .card p { color: #64748b; }
+        .action-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: #1769aa;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .profile {
+            margin-top: 25px;
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+        }
+        @media(max-width: 650px) {
+            .dashboard-layout { flex-direction: column; }
+            .sidebar { width: auto; }
+            .main-content { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <h2>CareerConnect</h2>
+        <a href="{{ url_for('dashboard') }}">🏠 Dashboard</a>
+        <a href="{{ url_for('jobs') }}">💼 Find Jobs</a>
+        <a href="{{ url_for('add_job') }}">➕ Post a Job</a>
+        <a href="{{ url_for('logout') }}">🚪 Logout</a>
+    </aside>
+
+    <main class="main-content">
+        <section class="welcome">
+            <h1>Welcome, {{ user.name }}!</h1>
+            <p>Your career journey starts here. Explore opportunities and grow your future.</p>
+        </section>
+
+        <section class="cards">
+            <div class="card">
+                <h3>💼 Find Jobs</h3>
+                <p>Explore the latest job opportunities.</p>
+                <a class="action-link" href="{{ url_for('jobs') }}">Explore Jobs →</a>
+            </div>
+
+            <div class="card">
+                <h3>➕ Post a Job</h3>
+                <p>Connect with talented candidates.</p>
+                <a class="action-link" href="{{ url_for('add_job') }}">Post Now →</a>
+            </div>
+
+            <div class="card">
+                <h3>👤 My Profile</h3>
+                <p>View your account information.</p>
+                <a class="action-link" href="#profile">View Profile →</a>
+            </div>
+        </section>
+
+        <section class="profile" id="profile">
+            <h2>My Profile</h2>
+            <p><strong>Name:</strong> {{ user.name }}</p>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Account Type:</strong> {{ user.role }}</p>
+        </section>
+    </main>
+
+</div>
+</body>
+</html>

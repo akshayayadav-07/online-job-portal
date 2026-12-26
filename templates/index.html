@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerConnect - Online Job Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <h2>Career<span>Connect</span></h2>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="{{ url_for('jobs') }}">Find Jobs</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <div class="nav-buttons">
+        <a href="{{ url_for('login') }}" class="login">Login</a>
+
+<a href="{{ url_for('register') }}" class="register">Register</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <a href="{{ url_for('jobs') }}" class="register">
+    Explore Jobs
+</a>
+        <h1>Find Your <span>Dream Job</span> Today</h1>
+
+        <p>
+            Discover thousands of job opportunities.
+            Build your career with CareerConnect.
+        </p>
+
+        <form action="{{ url_for('jobs') }}" method="GET" class="search-box">
+    <input type="text" name="search" placeholder="Enter job title or keyword">
+    <input type="text" name="location" placeholder="Enter location">
+    <button type="submit">Search Jobs</button>
+</form>
+        <p class="popular">
+            Popular: Python Developer | Web Developer | Data Analyst
+        </p>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" id="jobs">
+        <h2>Popular Job Categories</h2>
+
+        <div class="category-container">
+            <div class="category-card">
+                <h3>💻 IT & Software</h3>
+                <p>Software and technology jobs</p>
+            </div>
+
+            <div class="category-card">
+                <h3>📊 Data Science</h3>
+                <p>Data analyst and AI jobs</p>
+            </div>
+
+            <div class="category-card">
+                <h3>🎨 Designing</h3>
+                <p>Creative design opportunities</p>
+            </div>
+
+            <div class="category-card">
+                <h3>📢 Marketing</h3>
+                <p>Digital marketing careers</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <h2>About CareerConnect</h2>
+        <p>
+            CareerConnect is an online job portal that connects
+            job seekers with recruiters. Find opportunities,
+            apply for jobs and grow your career.
+        </p>
+    </section>
+
+    <!-- Contact -->
+    <footer id="contact">
+        <h2>CareerConnect</h2>
+        <p>Your Career, Our Priority.</p>
+        <p>© 2026 CareerConnect. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
